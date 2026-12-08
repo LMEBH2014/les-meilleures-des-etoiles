@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LES MEILLEURES DES ÉTOILES - Bangoi Hambou</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#f2f2f2;color:#111}
+header{background:#0b1e5b;color:#fff;text-align:center;padding:20px 12px}
+header img{width:110px;height:110px;object-fit:cover;border-radius:50%;background:#fff;border:4px solid #ffcc00}
+header h1{margin:10px 0 4px;font-size:26px}header p{margin:0;opacity:.9}
+nav{display:flex;gap:8px;overflow:auto;padding:10px;background:#fff;position:sticky;top:0;z-index:5}
+nav button{white-space:nowrap;border:0;background:#0b1e5b;color:#fff;padding:10px 14px;border-radius:20px;font-weight:bold}
+.wrap{max-width:920px;margin:auto;padding:12px}
+.card{background:#fff;border-radius:14px;padding:16px;margin:12px 0;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+h2{margin:0 0 10px}h3{margin:12px 0 6px}
+details{border:1px solid #ddd;border-radius:12px;margin:8px 0;overflow:hidden}
+summary{cursor:pointer;padding:13px;background:#0b1e5b;color:#fff;font-weight:bold;list-style:none}
+summary::-webkit-details-marker{display:none}
+.detail{padding:14px;white-space:pre-wrap;line-height:1.6;font-size:15px}
+.btn{border:0;padding:11px 14px;border-radius:10px;font-weight:bold;cursor:pointer;margin:6px 6px 0 0}
+.b1{background:#0b1e5b;color:#fff}.b3{background:#e11d48;color:#fff}.b4{background:#25D366;color:#fff}
+input,select,textarea{width:100%;padding:11px;border:1px solid #ccc;border-radius:10px;margin:6px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.grid img{width:100%;height:150px;object-fit:cover;border-radius:12px}
+.paylogo{width:100%;height:90px;object-fit:contain;background:#fff;border:2px solid #ddd;border-radius:12px;padding:6px}
+.payopt{cursor:pointer}.payopt.sel{border-color:#0b1e5b;box-shadow:0 0 0 3px #ffcc00}
+.pinbox{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:280px;margin:auto}
+.pinbox button{padding:16px;font-size:20px;font-weight:bold;border-radius:12px;border:1px solid #ddd;background:#fff}
+.checkline{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}
+.checkline label{background:#f2f2f2;padding:8px 10px;border-radius:20px}
+.onlyprint{display:none}
+@media print{body *{visibility:hidden}.onlyprint,.onlyprint *{visibility:visible}.onlyprint{position:absolute;left:0;top:0;width:100%;display:block!important;padding:20px}}
+</style>
+</head>
+<body>
+<header>
+<img src="https://files.catbox.moe/tqqi97.png" alt="Logo officiel">
+<h1>⭐ LES MEILLEURES DES ÉTOILES ⭐</h1>
+<p>Association de Théâtre - BANGOI HAMBOU</p>
+<p style="margin-top:8px"><a href="tel:+2694972936" style="text-decoration:none"><button class="btn b4">📞 Appeler</button></a>
+<a href="https://wa.me/2694787641" style="text-decoration:none"><button class="btn b4">💬 WhatsApp</button></a></p>
+</header>
+<nav>
+<button onclick="show('accueil')">🏠 Accueil</button>
+<button onclick="show('pieces')">🎭 Pièces (9)</button>
+<button onclick="show('membres')">👥 Membres</button>
+<button onclick="show('bureau')">👑 Bureau</button>
+<button onclick="show('statut')">📜 Statut</button>
+<button onclick="show('photos')">📸 Photos</button>
+<button onclick="show('inscription')">📝 Inscription</button>
+<button onclick="show('contact')">📞 Contact</button>
+</nav>
+<div class="wrap">
+<div id="accueil"><div class="card"><h2>Bienvenue 👋</h2><p>Association de théâtre de Bangoi Hambou. Clique sur les boîtes pour découvrir.</p>
+<details><summary>ℹ️ À propos - Clique pour ouvrir</summary><div class="detail">Nom : LES MEILLEURES DES ÉTOILES
+Création : BANGOI HAMBOU
+Créateur : Anlimou Ahamada
+Année de création : 2014 - le 12 avril 2014
+Siège : BANGOI HAMBOU
+Objectif : Améliorer nos connaissances et faire transmettre des messages éducatifs par le théâtre.</div></details>
+<details><summary>🎭 Nos 9 pièces</summary><div class="detail">1. Star Élèves
+2. Le Marabout
+3. Fundi Ndrabo
+4. Je viens Anda na Mila
+5. Le Rêve de Bangoi Hambou
+6. Chababi Nafe Yigobo
+7. Oustadh Mrendanayi na Lesso
+8. Kassim le Dragueur
+9. Moindzani Poipvoi</div></details>
+</div></div>
+<div id="pieces" style="display:none"><div class="card"><h2>🎭 Les 9 Pièces</h2><p>Clique sur le titre pour lire. Télécharger = seulement cette pièce.</p><div id="piecesList"></div></div></div>
+<div id="membres" style="display:none"><div class="card"><h2>👥 Membres</h2><p>Clique sur un nom pour voir sa fiche. Numéros et emails non affichés.</p><div id="membresList"></div></div></div>
+<div id="bureau" style="display:none"><div class="card"><h2>👑 Bureau Exécutif</h2>
+<details><summary>Président : Adams Ahmed Othmane</summary><div class="detail">Président depuis 2017. Par son engagement, l'association est bien améliorée.</div></details>
+<details><summary>Présidente : Nasra Mohamed / Thaoumine Bacar</summary><div class="detail">Nasra Mohamed : Présidente et fondatrice.</div></details>
+<details><summary>Coordinateur : Anlimou Ahamada / Loutfi Chanrani</summary><div class="detail">Anlimou Ahamada : Coordinateur et fondateur. C'est pour son aide que l'association a vu le jour le 12 avril 2014.</div></details>
+<details><summary>Secrétaire : Adamoissoha / Hadidja Ali</summary><div class="detail">Adamoissoha : Secrétaire général et fournisseur. C'est pour son aide que l'association vit jusqu'à présent.</div></details>
+<details><summary>Caissier : Mohamed Loutfi Chanrane</summary><div class="detail">Nom comédien : Makabwa - Matricule : ME006B - Membre depuis 2016.</div></details>
+</div></div>
+<div id="statut" style="display:none"><div class="card"><h2>📜 Statut</h2>
+<details><summary>PARTIE I - Objectif et Dénomination</summary><div class="detail">1- DENOMINATION : Créée par Mr ANLIMOU AHMADA en 2014, le 12 Avril, Ngazidja, HAMBOU (BANGOI-HAMBOU). Nommée LES MEILLEURES DES ETOILES.
+2- OBJECTIF : Améliorer nos connaissances et faire transmettre des messages éducatifs.</div></details>
+<details><summary>PARTIE II - Membres et Langues</summary><div class="detail">3- LANGUE : Comorien et Français.
+4- MEMBRES : Sous le contrôle des responsables du village de Bangoi Hambou.
+5- ADHESION : Ouverte à toute personne ayant le bon comportement.
+6- FORMALITE : Demande au secrétaire par fiche formulaire, accordée par la majorité du bureau.</div></details>
+<details><summary>PARTIE III - Ressources et Relations</summary><div class="detail">7- RESSOURCES : Achat fiche formulaire, T-shirt, carte d'adhésion.
+8- RELATIONS : Associations sœurs, UJEB, WUDJAMAAN NGOMA, NOHOWA Scout...</div></details>
+<details><summary>PARTIE IV - Administration</summary><div class="detail">9- BUREAU : PRESIDENT, VICE-PRESIDENT, COORDINATEUR, SECRETAIRE, CAISSIER.
+10- TARIFS : Fiche formulaire 150 KMF - Carte d'adhésion 250 KMF - T-shirt 2500 KMF.</div></details>
+<button class="btn b1" onclick="printDoc('statut')">⬇️ Télécharger Statut en PDF (ce document seulement)</button><div id="print-statut" class="onlyprint"></div>
+</div></div>
+<div id="photos" style="display:none"><div class="card"><h2>📸 Photos - 33 photos</h2><div class="grid" id="gal"></div></div></div>
+<div id="inscription" style="display:none">
+<div class="card"><h2>📝 Inscription en Ligne</h2><p>1. Remplis. 2. Coche toi-même. 3. Choisis paiement. 4. Tape PIN. 5. Reçu.</p>
+<label>Type de fiche</label><select id="typeFiche"><option>Fiche Formulaire - 150 KMF</option><option>Fiche Électorale - Élection</option></select>
+<label>Nom</label><input id="nom" placeholder="Nom">
+<label>Prénom</label><input id="prenom" placeholder="Prénom">
+<label>Né(e) le</label><input type="date" id="naissance">
+<label>À</label><input id="lieu" value="BANGOI HAMBOU">
+<label>Année en cours</label><input id="annee" value="2026">
+<label>Motivation</label><textarea id="motivation" placeholder="Ta motivation..."></textarea>
+<label>Sexe</label><select id="sexe"><option>Femme</option><option>Homme</option></select>
+<h3>✅ Coche toi-même :</h3><div class="checkline"><label><input type="checkbox" id="cFF"> F.F Formulaire</label><label><input type="checkbox" id="cFE"> F.E Électorale</label></div>
+<h3>👕 T-shirt - Taille</h3><div class="checkline" id="tailles"><label><input type="checkbox" value="M"> M</label><label><input type="checkbox" value="S"> S</label><label><input type="checkbox" value="L"> L</label><label><input type="checkbox" value="XL"> XL</label><label><input type="checkbox" value="XXL"> XXL</label><label><input type="checkbox" value="XXXL"> XXXL</label></div>
+<h3>💳 Paiement - Clique sur un logo</h3>
+<div class="grid"><div onclick="setPay('Mvola',this)"><img class="paylogo payopt" src="https://files.catbox.moe/8p15z2.jpeg"><p style="text-align:center;font-weight:bold">Mvola</p></div>
+<div onclick="setPay('Huri Money',this)"><img class="paylogo payopt" src="https://files.catbox.moe/y9ilsb.png"><p style="text-align:center;font-weight:bold">Huri Money</p></div>
+<div onclick="setPay('Holo',this)"><img class="paylogo payopt" src="https://files.catbox.moe/orzzo7.jpeg"><p style="text-align:center;font-weight:bold">Holo</p></div></div>
+<p id="payChoisi">Paiement choisi : <b>Aucun</b></p>
+<h3>🔐 Clavier Code PIN - 4 chiffres</h3><input id="pin" readonly placeholder="••••" style="text-align:center;font-size:22px;letter-spacing:8px">
+<div class="pinbox"><button onclick="addPin('1')">1</button><button onclick="addPin('2')">2</button><button onclick="addPin('3')">3</button><button onclick="addPin('4')">4</button><button onclick="addPin('5')">5</button><button onclick="addPin('6')">6</button><button onclick="addPin('7')">7</button><button onclick="addPin('8')">8</button><button onclick="addPin('9')">9</button><button onclick="clearPin()">⌫</button><button onclick="addPin('0')">0</button><button onclick="clearPin()">C</button></div>
+<button class="btn b3" style="width:100%;padding:14px" onclick="confirmPay()">✅ Valider le paiement et voir mon reçu</button><div id="recu" style="display:none;margin-top:16px"></div></div>
+<div class="card" id="ficheOfficielle"><h2>📝 Fiche Formulaire Officielle</h2><div style="border:3px solid #000;padding:6px"><div style="border:3px dashed #000;padding:12px;text-align:center"><div><b>Union des Comores</b><br>Unité - Solidarité - Développement<br><b>Commune de Hambou Ntsinimoipanga</b></div><div style="background:#7ec8e3;font-weight:bold;padding:8px;margin:10px 0;font-size:18px">Fiche formulaire</div><p style="text-align:left">Numéro d'ordre : <b>0........</b></p><p style="text-align:left">Nom : ........................ Prénom : ........................</p><p style="text-align:left">Né(e) : ......../......../........ à BANGOI HAMBOU Téléphone : ........................</p><p style="text-align:left">Année en cours : <b>2026</b></p><p style="text-align:left">Motivation : ................................................................................................................................<br>................................................................................................................................................</p><p style="text-align:left">Sexe : ........... Signature : ........................</p><hr><p style="text-align:left">Secrétaire général : Mr ........................ | Avis : Accepter ⭕ Refuser ⭕<br>Le Président : <b>Mr ADAMS AHMED OTHMANE</b></p><p style="text-align:left">Attention aux ratures</p></div></div><button class="btn b1" onclick="printDoc('fiche')">⬇️ Télécharger CETTE fiche en PDF seulement</button></div></div>
+<div id="contact" style="display:none"><div class="card"><h2>📞 Contact</h2><p>Numéros non affichés. Clique sur un bouton, ça appelle directement.</p><a href="tel:+2694972936"><button class="btn b4">📞 Appel Normal</button></a><a href="https://wa.me/2694787641"><button class="btn b4">💬 WhatsApp</button></a><a href="https://wa.me/2693369641"><button class="btn b4">💬 WhatsApp Huri Money</button></a><p>Email : clique pour envoyer un mail</p><a href="mailto:lesmeilleuresdesetoiles2014@gmail.com"><button class="btn b1">📧 Envoyer un Email</button></a></div></div>
+</div>
+<script>
+function show(id){['accueil','pieces','membres','bureau','statut','photos','inscription','contact'].forEach(x=>document.getElementById(x).style.display=x===id?'block':'none');window.scrollTo(0,0)}
+function printDoc(which){let html='';if(which==='statut')html='<h1>STATUT - LES MEILLEURES DES ETOILES</h1><p>Denomination, Objectif, Membres, Langues, Ressources, Relations, Administration, Tarifs : 150 / 250 / 2500 KMF.</p>';if(which==='fiche')html=document.getElementById('ficheOfficielle').innerHTML;let el=document.getElementById('print-statut');el.innerHTML=html;window.print();}
+const pieces=[
+{id:1,title:"1 - Star Élèves / L'orgueil fait échouer même la meilleure élève",short:"Rachida, la Star de Ntsahuba, perd tout à cause de son orgueil.",full:`PIÈCE 1 - STAR ÉLÈVES
+
+Thème : L'orgueil fait échouer même la meilleure élève
+PERSONNAGES : RACHIDA, MARIAMOU, TCHAFÉ, NOURA, MONSIEUR CAF, ADAM
+SCÈNE 1 - LA STAR DE NTSAHUBA
+TCHAFÉ : Salam Rachida, tu es venue ? On t'attendait pour réviser ensemble !
+RACHIDA : Laissez-moi tranquille ! Moi je n'ai pas besoin de réviser avec vous. Moi je suis la Star Élève de Ntsahuba ! Moi j'ai toujours 18, 19, 20 !
+NOURA : Rachida, on est tes amies, pourquoi tu nous parles comme ça ?
+RACHIDA : M'aider ? HAHAHA ! C'est moi qui devrais vous aider !
+MONSIEUR CAF : Bonjour la classe ! Debout !
+RACHIDA : Monsieur, pourquoi je vais me lever ? Je connais déjà tout.
+SCÈNE 2 - À LA MAISON
+MARIAMOU : Ma fille, tu es rentrée ? Viens manger, j'ai fait ton plat préféré.
+RACHIDA : Je n'ai pas faim ! Ton plat là, je n'aime plus ça !
+MARIAMOU : Rachida, parle-moi doucement. Je me fatigue pour toi au marché, sous le soleil, pour payer Ntsahuba.
+SCÈNE 3 - RACHIDA SE PERD
+TCHAFÉ : Rachida, viens, on révise pour l'examen ! L'examen c'est demain !
+RACHIDA : Réviser ? Pour quoi faire ? Moi je suis la Star ! Même sans réviser, je vais avoir 20 !
+NOURA : Rachida, tu as changé. Tu vas regretter.
+SCÈNE 4 - LE RÉSULTAT
+ADAM : TCHAFÉ - ADMISE ! Avec mention ! NOURA - ADMISE ! Avec mention ! Et... RACHIDA... ÉCHOUÉE.
+RACHIDA : Quoi ?! Non ! Moi, la Star Élève ? Moi, échouer ?
+MONSIEUR CAF : Tu n'as pas travaillé. Tu as passé ton temps à mépriser les autres.
+SCÈNE 5 - LA VÉRITÉ ÉCLATE
+MARIAMOU : Rachida ! ÉCHOUÉE ?!
+RACHIDA : Maman, pardonne-moi... Je suis enceinte...
+MARIAMOU : Quoi ?! De qui ?!
+RACHIDA : De... De Monsieur Caf...
+MARIAMOU : Sors de ma maison !
+SCÈNE 6 - FACE À MONSIEUR CAF
+RACHIDA : Monsieur... Je suis enceinte... Et le responsable, c'était toi.
+MONSIEUR CAF : Ne viens pas me mêler à tes problèmes ! Débrouille-toi !
+RACHIDA : J'étais la Star Élève... J'avais tout... Et j'ai tout perdu à cause de mon orgueil.
+TCHAFÉ : Rachida, même si tu as échoué, on est toujours tes amies.
+TOUS : Le respect, le travail, et l'humilité, c'est ça la vraie Star Élève !
+FIN`},
+{id:2,title:"2 - Le Marabout",short:"Bacar bat sa femme, sa femme lui donne une leçon avec un faux Marabout.",full:`PIÈCE 2 - LE MARABOUT
+Personnages : Bacar, Kuluthumi, Chuma, Soudjay, Sonia, Twaha
+SCÈNE 1 : Dans la maison de Bacar et Kuluthumi
+KULUTHUMI : Bonjour mon mari. Bienvenue, tu es fatigué ? Viens, je t'ai préparé un bon repas.
+BACAR : Ne me parle pas ! Je suis fatigué, j'ai travaillé dur au champ. Laisse-moi tranquille !
+Bacar frappe sa femme.
+KULUTHUMI : Aïe ! Bacar, pourquoi tu me bats ? J'ai perdu deux dents à cause de toi !
+BACAR : C'est comme ça ! Dans cette maison, c'est moi qui commande !
+KULUTHUMI (à part) : Ça suffit. Chaque jour il me bat. Un jour, je vais lui faire un massacre.
+SCÈNE 2 : À la fenêtre
+KULUTHUMI : Eh ! Qu'avez-vous mes beaux gosses ? Pourquoi vous êtes si sérieux ?
+TWAHA : Madame, nous cherchons un Marabout. La fille de notre patron est gravement malade.
+KULUTHUMI : J'en connais un. Très très fort. Allez tout droit vers la montagne. Il faut le battre avant qu'il accepte.
+SCÈNE 3 : À la montagne
+TWAHA : C'est toi le Marabout ?
+BACAR : Quoi ? Marabout ? Moi je ne suis pas Marabout ! Je suis Bacar !
+On le bat.
+BACAR : Aïe ! Arrêtez ! D'accord, d'accord ! J'accepte ! Je suis Marabout !
+SCÈNE 4 : Chez le Chef Chuma
+TWAHA : Patron, on a trouvé le Marabout. On a dû le battre pour qu'il accepte.
+CHUMA : C'est toi le grand Marabout ?
+BACAR : Oui... oui chef... C'est moi...
+CHUMA : Ma fille est très malade. Si tu ne la guéris pas, tu vas voir !
+SCÈNE 5 : Bacar et Sonia
+BACAR : Ma fille, qu'est-ce que tu as ?
+SONIA : Marabout, je ne suis pas malade. Je suis amoureuse d'un jeune homme. Mon père ne veut pas. Ne dévoilez pas mon secret.
+BACAR : Ne t'inquiète pas ma fille, j'ai compris. Je vais te donner une ordonnance.
+BACAR : Chef, j'ai trouvé la maladie. Elle a un mauvais esprit.
+CHUMA : Un mauvais esprit ? Que faut-il faire ?
+BACAR : Il faut la battre chaque matin et chaque nuit. Matin et soir, jusqu'à ce que le mauvais esprit sorte.
+SCÈNE 6 : La fin
+Twaha et Soudjay battent Bacar encore une fois, jusqu'à ce qu'il ne puisse plus marcher.
+KULUTHUMI : Bacar ! Mon mari ! Regarde dans quel état tu es !
+BACAR : Kuluthumi... C'est toi qui m'as fait ça ? Pourquoi ?
+KULUTHUMI : Oui, c'est moi. Tu me battais chaque jour à la maison, sans raison. Je t'ai fait goûter ta propre médecine.
+BACAR : J'ai compris... Pardon, ma femme. Je ne te battrai plus jamais.
+KULUTHUMI : Je te pardonne, mais tu dois changer. Une femme n'est pas un tambour pour taper dessus. Une femme, on l'aime, on la respecte.
+CHUMA : Et voilà ! Celui qui bat sa femme finira par être battu lui-même.
+TOUS : Il ne faut jamais battre sa femme ! Respectons les femmes !
+FIN`},
+{id:3,title:"3 - Fundi Ndrabo",short:"Texte à venir.",full:"PIÈCE 3 - FUNDI NDRABO\n\nTexte complet à venir. Envoie le texte à l'admin."},
+{id:4,title:"4 - Je viens Anda na Mila",short:"Texte à venir.",full:"PIÈCE 4 - JE VIENS ANDA NA MILA\n\nTexte complet à venir."},
+{id:5,title:"5 - Le Rêve de Bangoi Hambou / Star Élèves",short:"Un orphelin que tout le monde déteste sauve le village par l'école.",full:`PIÈCE 5 - LE RÊVE DE BANGOI HAMBOU
+Thème : Un orphelin que tout le monde déteste devient celui qui sauve le village par l'école.
+Personnages : YOUSSOUF, MAMA ZAINA, FUNDI KASSIM, AMINA, MOUSSA, LES JEUNES, LE CHEF
+SCÈNE 1 - LE GARÇON SEUL
+YOUSSOUF : Mama... Baba... Vous êtes partis. Je suis seul maintenant. Mais je ne vais pas pleurer toute ma vie. Vous m'avez toujours dit : Youssouf, apprends ! L'école c'est ton avenir.
+MAMA ZAINA : Regardez-le ! Toujours avec son cahier ! Il n'a ni père, ni mère, et il veut faire le savant !
+YOUSSOUF : Mama Zaina, je ne demande que d'apprendre. Si je n'apprends pas, qui va soigner le village demain ?
+MOUSSA : Hahaha ! Toi ? Tu veux nous apprendre ? Toi qui n'as même pas de maison ?
+SCÈNE 2 - IL RASSEMBLE LES JEUNES
+YOUSSOUF : Les amis, venez. Regardez notre village. Bangoi Hambou. Il est beau, mais il n'a pas de médecin, pas de professeur, pas d'école.
+MOUSSA : Encore toi avec ton école !
+AMINA : Attendez Moussa ! Laissez-le parler. Youssouf a raison. Ma petite sœur était malade, on n'a pas pu l'aider parce qu'on ne sait pas lire les médicaments.
+YOUSSOUF : Venez, on apprend ensemble. On devient des ÉTOILES ensemble !
+LES JEUNES : On est d'accord ! On veut apprendre ! On veut devenir des étoiles !
+SCÈNE 3 - LE VILLAGE CHANGE
+FUNDI KASSIM : Subhanallah ! Les jeunes de Bangoi Hambou qui apprennent ?
+MAMA ZAINA : C'est Youssouf, Fundi. Le garçon qu'on détestait. Pardon Youssouf, pardonne-nous.
+YOUSSOUF : Mama Zaina, je ne vous en veux pas. Vous êtes tous ma famille.
+LE CHEF : À partir d'aujourd'hui, Youssouf ne sera plus seul. Il sera le fils de tout Bangoi Hambou ! Et on va construire une école, LES MEILLEURES DES ÉTOILES !
+TOUS : Apprendre ! Apprendre ! L'avenir de Bangoi Hambou, c'est d'apprendre ! Nous sommes LES MEILLEURES DES ÉTOILES !
+FIN`},
+{id:6,title:"6 - Chababi Nafe Yigobo",short:"Texte à venir.",full:"PIÈCE 6 - CHABABI NAFE YIGOBO\n\nTexte complet à venir."},
+{id:7,title:"7 - Oustadh Mrendanayi na Lesso",short:"Mbaba Leso, Hikma, Amina, Oustadh Mrendanay, Uluhu, Koko Roho, Sophie, Kassim, Sakina",full:`PIÈCE 7 : OUSTADH MRENDANAYI NA LESSO
+Personnages : Mbaba Leso, Hikma, Amina (M-uluhu), Oustadh Mredanay, Uluhu (Lesso), Koko Roho, Sophie, Kassim, Sakina
+Sc1 P1
+Hikma : Hodi, Bo Ami pvanu ngawe Duniani.
+Amina : Karibu, Hayi. Bomwana ! Hari ngami. Mmmmm Tsasi ngasipvanu.
+Hikma : Hayiiiii, maskini. Ngeyapvo ngodo hamba, yapvo mbaba leso, yekweli yapvo wola lesso ngedje
+Amina : Mdjema bomgnawe, Ngeyapvo ngutso sindiha, Aa ah yeba nduwo, Uluhu ngeyapvo bomgnawe ngutso lala nodjuha yehosa ze gnungu
+Hikma : Almuradi pvanu Amina ngafagnawo nayi
+Amina : Namnadje Bomwanama ?
+Hikma : Ntsudjuwa changamdjuwo huka dewena mbaba Uluhu ngafagnawo nayi ho ndizo hotso rantsi Uluhu hondani hunu hata womsomo wumbire iyo tsindjema hata [...]
+Amina : Haya Mgu nahuwaswiliche
+Hikma : Boko kwezi !
+Koko Roho : Mbona mkana baraka ! Ndoihupuha nvubwe hondziyani yihoo huchiya
+P2
+Mbaba Leso : Bo mdzadza Ulu ....?
+Amina : Hay...! Bombaba Ulu ?
+Amina : Kentsi pvanu wichiye hadisi tsayinu, pvanu tsifikiri ripvehe Uluhu likoli yende yasome....
+Mbaba : Ndooo ? Demoina hangu ndrabo tsiharaya
+Amina : kurantsi baaa ngono yemabani hahe wambiri piya
+Mbaba : Ichiya tsodaza ye hadisi yiyo ba ngamono hama ngodjo niheza ye hadhoibu
+Amina : yapvo mimi yeka dehaliyo djuha wundjiliye ye mbayiza madjada wudohenda...
+Mbaba : Apvo mimi yeka dehaliyo ngenede cha hayina zidjo hudjiri hurwa yedhoimana..
+[ DISCOURS ]
+P3
+Sophie : Hody ! Bo Ami ridja howuzadeni bo kichali mgu [...]
+Amina : Ahan pvanu woyi ngunambiyo...
+Sophie : haya lala wunono tsidja howuzadeni tsawe kutsunitra mpumu
+Uluhu : Boma tsami tsihubeliya yebaraka, boma tsivuku nematso yehe maandu, boma tsihundru ye Bac
+Amina : Nakepvapvo nakepvapvo mwendza baraka [...]
+Han renga : Le boubou wudo vaya hwenda a la fac / ye siri iyo wudo sasagni ziza ye mafundi / ye stik iyo wudo hosa yema hapoi / ye iphone wudo snape ho classini
+Uluhu : Marahaba, marahaba bo mama
+Amina : Haya yapvo djuha wende licoli
+Kassim : hann, owusiku walewo muiyi soifi
+Sakina : Bo Kasi dje, yapvo yezanyumeni
+salam alaykum
+FIN`},
+{id:8,title:"8 - Kassim le Dragueur",short:"Kassim drague tout le monde, puis il comprend que le regret ne vient qu'après.",full:`PIÈCE 8 - KASSIM LE DRAGUEUR
+Personnages : Nadhrati, Kassim, Hassani, Nayma, Abdou
+SCÈNE 1 : À l'école
+KASSIM : Eh Nadhrati ! Tu es trop belle aujourd'hui. Pourquoi tu ne me parles pas ? Moi je t'aime.
+NADHRATI : Kassim, laisse-moi tranquille. Je suis venue à l'école pour apprendre, pas pour tes dragues.
+KASSIM : Tu fais la difficile, mais je sais que tu m'aimes aussi.
+NADHRATI : Jamais ! Tu ne penses qu'à draguer les filles.
+ABDOU : Kassim, encore Nadhrati ? Tu ne te fatigues pas ?
+KASSIM : Non mon ami. Elle sera à moi, tu vas voir.
+SCÈNE 2 : Nadhrati se confie à Nayma
+NADHRATI : Nayma, ton frère ne cesse pas de me draguer. Chaque jour !
+NAYMA : Oh Nadhrati, je suis désolée. Mon frère est comme ça.
+NADHRATI : Je vais le dire à mon père.
+NAYMA : Je vais parler avec lui moi-même. Kassim ! Kassim !
+KASSIM : Quoi encore ?
+NAYMA : Arrête de déranger Nadhrati ! Tu es à l'école pour apprendre, pas pour draguer !
+KASSIM : Toi, occupe-toi de tes affaires.
+SCÈNE 3 : Kassim chez le Marabout
+KASSIM : Bonjour Marabout. Je suis venu pour une fille. Elle s'appelle Nadhrati. Elle refuse mon amour. Je veux qu'elle m'aime.
+MARABOUT : Tu es sûr ? L'amour forcé n'est jamais un vrai amour.
+KASSIM : Je m'en fiche ! Je veux qu'elle tombe amoureuse de moi.
+MARABOUT : Dans trois jours, elle va t'aimer. Mais attention... le regret ne vient qu'après.
+KASSIM : Trois jours ? Merci Marabout !
+SCÈNE 4 : Trois jours après
+NADHRATI : Kassim ! Kassim ! Où tu étais ? Tu m'as manqué.
+KASSIM : Ah, tu vois ? Je t'avais dit que tu vas m'aimer un jour.
+NADHRATI : Je ne sais pas ce qui m'arrive. Je pense à toi tout le temps. Je t'aime Kassim.
+KASSIM : Moi aussi je t'aime. Tu es à moi maintenant.
+SCÈNE 5 : Le professeur Hassani
+HASSANI : Nadhrati, Kassim, venez ici. Vous êtes à l'école pour étudier, pas pour l'amour.
+NADHRATI : Monsieur, pardon...
+HASSANI : Kassim, je te connais. Tu n'es pas sérieux. Nadhrati, fais attention.
+KASSIM : Monsieur, vous vous trompez. Moi j'ai changé.
+HASSANI : D'abord les études, après l'amour. Sinon vous allez regretter.
+SCÈNE 6 : Nadhrati découvre la trahison
+NADHRATI : Kassim ! Qu'est-ce que tu fais avec cette fille ? Tu me trompes ?
+KASSIM : Non, ce n'est pas ce que tu crois. C'est juste une amie.
+NADHRATI : Arrête de mentir ! Tu me trompes toujours !
+KASSIM : Calme-toi Nadhrati. C'est toi que j'aime.
+NADHRATI : Non ! J'ai eu tort de t'accepter. Je regrette.
+NADHRATI (à part) : Pourquoi j'ai accepté Kassim ? Le regret ne vient qu'après...
+SCÈNE 7 : Abdou drague Nayma
+ABDOU : Nayma, tu es très belle. Est-ce que tu veux être ma copine ?
+NAYMA : Abdou ? Toi, l'ami de mon frère ? Je ne sais pas...
+ABDOU : Je suis sérieux. Je ne suis pas comme Kassim. Moi je te respecte.
+NAYMA : D'accord... On peut essayer.
+KASSIM : Abdou ! Qu'est-ce que tu fais avec ma sœur ? C'est ma sœur !
+ABDOU : Kassim, calme-toi. On s'aime.
+KASSIM : Toi mon ami, tu oses draguer ma sœur ? Tu vas voir !
+Kassim prend un couteau.
+NAYMA : Kassim ! Arrête ! Tu dragues les sœurs des autres, mais tu ne veux pas qu'on drague ta sœur ?
+HASSANI : Kassim ! Pose ce couteau ! Tu vas regretter toute ta vie pour une minute de colère !
+KASSIM : ... Tu as raison Monsieur.
+SCÈNE 8 : La leçon finale
+KASSIM : J'ai compris. J'ai trahi Nadhrati, j'ai voulu poignarder mon meilleur ami. Le regret ne vient qu'après. Pardonne-moi.
+NADHRATI : Kassim, l'amour ne se force pas avec un Marabout. L'amour, c'est le respect.
+ABDOU : Et on ne fait pas aux autres ce qu'on ne veut pas qu'on nous fasse.
+HASSANI : À l'école, on vient pour apprendre. Dans la vie, on doit respecter les filles et respecter ses amis.
+NAYMA : Si tu changes vraiment, on pourra te pardonner.
+TOUS : Le regret ne vient qu'après ! Réfléchissons avant d'agir !
+FIN`},
+{id:9,title:"9 - Moindzani Poipvoi",short:"Texte à venir.",full:"PIÈCE 9 - MOINDZANI POIPVOI\n\nTexte complet à venir."}
+];
+let pl=document.getElementById('piecesList');
+pieces.forEach(p=>{pl.innerHTML+=`<details><summary>${p.title}</summary><div class="detail">${p.full}\n\n<button class="btn b1" onclick="dlPiece(${p.id})">⬇️ Télécharger CETTE pièce seulement</button></div></details>`;});
+function dlPiece(id){let p=pieces.find(x=>x.id===id);let b=new Blob([p.title+"\n\n"+p.full],{type:'text/plain'});let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Piece-'+id+'.txt';a.click();}
+const membres=[
+{name:"Mohamed Loutfi Chanrane",info:"LES MEILLEURES DES ÉTOILES\nMembre depuis 2016\nNom comédien : Makabwa\nPoste B.E : Caissier\nMatricule : ME006B",group:"2023-2026"},
+{name:"Elina Mhoma",info:"Membre depuis 2024\nNom comédien : -\nPoste B.E : -\nMatricule : ME020B",group:"2023-2026"},
+{name:"Ilzam Said",info:"Membre depuis 2024\nNom comédien : Sisou\nPoste B.E : -\nMatricule : ME021B",group:"2023-2026"},
+{name:"Thaoumine Bacar",info:"Membre depuis 2026\nNom comédien : -\nPoste B.E : -\nMatricule : ME024B\nPrésidente",group:"2023-2026"},
+{name:"Sabrina Elarif / Soibrina Elarif",info:"Membre depuis 2026\nNom comédien : -\nPoste B.E : -\nMatricule : ME025B",group:"2023-2026"},
+{name:"Moussuf Ahamada / Moussuf Komite",info:"Membre depuis 2024\nNom comédien : -\nPoste B.E : -\nMatricule : ME023B",group:"2023-2026"},
+{name:"Mouzna Ahamada",info:"Membre depuis 2024\nNom comédien : -\nPoste B.E : -\nMatricule : ME022B",group:"2023-2026"},
+{name:"Adamoissoha MBangoi",info:"Membre depuis 2014 - Fondateur\nNom comédien : Adamoissoha\nPoste B.E : SECRÉTAIRE GÉNÉRAL\nMatricule : ME004B",group:"2014"},
+{name:"Anlimou Ahamada",info:"Créateur et Coordinateur - Fondateur 12 avril 2014",group:"2014"},
+{name:"Nasra Mohamed",info:"Présidente et fondatrice",group:"2014"},
+{name:"Naslati Hassani",info:"Membre depuis 2014",group:"2014"},
+{name:"Zanti Hassani",info:"Membre depuis 2014",group:"2014"},
+{name:"Nasma Hassani",info:"Membre depuis 2014",group:"2014"},
+{name:"Nasria Abdou",info:"Membre 2015-2017",group:"2015-2017"},
+{name:"Nasmir Bacar",info:"Membre 2015-2017",group:"2015-2017"},
+{name:"Neema Mdramboini",info:"Membre 2015-2017",group:"2015-2017"},
+{name:"Sania Moussa",info:"Membre 2015-2017",group:"2015-2017"},
+{name:"Hadidja Ali Abdou",info:"Membre 2015-2017 - Secrétaire",group:"2015-2017"},
+{name:"Loutfi Chanrani",info:"Membre depuis 2016 - Coordinateur / Caissier",group:"2015-2017"},
+{name:"Neemati Abdou",info:"Membre 2015-2017",group:"2015-2017"},
+{name:"Billal Mohamed Soulé",info:"Membre 2018-2022",group:"2018-2022"},
+{name:"Layadi Youssouf",info:"Membre 2018-2022",group:"2018-2022"},
+{name:"Farzati Ali",info:"Membre 2018-2022",group:"2018-2022"},
+{name:"Nadhrati Hassani",info:"Membre 2018-2022",group:"2018-2022"},
+{name:"Toutouni Moussa",info:"Membre 2018-2022",group:"2018-2022"},
+{name:"Marie Hassani",info:"Membre 2018-2022",group:"2018-2022"},
+{name:"Zainou",info:"Membre 2018-2022",group:"2018-2022"},
+{name:"Anzifati Ahamada",info:"Membre 2018-2022",group:"2018-2022"},
+{name:"Abdoul Madjid Chakira",info:"Membre 2018-2022",group:"2018-2022"},
+{name:"Adams Ahmed Othmane",info:"Président depuis 2017",group:"2018-2022"},
+];
+let ml=document.getElementById('membresList');
+["2014","2015-2017","2018-2022","2023-2026"].forEach(g=>{ml.innerHTML+=`<h3>${g}</h3>`;membres.filter(m=>m.group===g).forEach(m=>{ml.innerHTML+=`<details><summary>👤 ${m.name} - Clique pour voir sa fiche</summary><div class="detail">${m.info}</div></details>`;});});
+const photos=["https://files.catbox.moe/37661t.jpg","https://files.catbox.moe/k7c7y5.jpg","https://files.catbox.moe/jp89lb.jpg","https://files.catbox.moe/0curdx.jpg","https://files.catbox.moe/hvrnot.jpg","https://files.catbox.moe/xeqp8z.jpg","https://files.catbox.moe/smnnms.jpg","https://files.catbox.moe/qddn45.jpg","https://files.catbox.moe/g0g3bl.jpg","https://files.catbox.moe/cbgvvj.jpg","https://files.catbox.moe/lbgti1.jpg","https://files.catbox.moe/uq79eu.jpg","https://files.catbox.moe/nupppx.jpg","https://files.catbox.moe/dz9bhh.jpg","https://files.catbox.moe/veq51q.jpg","https://files.catbox.moe/om0154.jpg","https://files.catbox.moe/b7tips.jpg","https://files.catbox.moe/0di4g9.jpg","https://files.catbox.moe/f868li.jpg","https://files.catbox.moe/m7rilw.jpg","https://files.catbox.moe/ew50he.jpg","https://files.catbox.moe/qucioj.jpg","https://files.catbox.moe/jjzx29.jpg","https://files.catbox.moe/wr4v6s.jpg","https://files.catbox.moe/3i89o1.jpg","https://files.catbox.moe/g35foz.jpg","https://files.catbox.moe/nfclde.jpg","https://files.catbox.moe/nkmaom.jpg","https://files.catbox.moe/hc0tkq.jpg","https://files.catbox.moe/hobmmy.jpg","https://files.catbox.moe/i0jkhy.jpg","https://files.catbox.moe/okwffu.jpg","https://files.catbox.moe/iwxcic.jpg"];
+document.getElementById('gal').innerHTML=photos.map(u=>`<img src="${u}">`).join('');
+let payChoisi='';
+function setPay(n,el){payChoisi=n;document.querySelectorAll('.payopt').forEach(e=>e.classList.remove('sel'));el.querySelector('.payopt').classList.add('sel');document.getElementById('payChoisi').innerHTML='Paiement choisi : <b>'+n+'</b>';}
+function addPin(d){let p=document.getElementById('pin');if(p.value.length<4)p.value+=d;}
+function clearPin(){document.getElementById('pin').value='';}
+function confirmPay(){
+ if(!document.getElementById('nom').value||!document.getElementById('prenom').value){alert('Mets ton Nom et Prénom !');return}
+ if(!payChoisi){alert('Choisis Mvola, Huri Money ou Holo !');return}
+ if(document.getElementById('pin').value.length<4){alert('Tape 4 chiffres au clavier PIN !');return}
+ let nom=document.getElementById('nom').value, prenom=document.getElementById('prenom').value;
+ let fiche=document.getElementById('typeFiche').value;
+ let date=new Date().toLocaleDateString('fr-FR');
+ let isFF=document.getElementById('cFF').checked?'☑':'☐';
+ let isFE=document.getElementById('cFE').checked?'☑':'☐';
+ let isMvola=payChoisi==='Mvola'?'☑':'☐';
+ let isHuri=payChoisi==='Huri Money'?'☑':'☐';
+ let isHolo=payChoisi==='Holo'?'☑':'☐';
+ let tailles=''; document.querySelectorAll('#tailles input').forEach(c=>{tailles+=c.value+' '+(c.checked?'☑':'☐')+'  ';});
+ let r=document.getElementById('recu'); r.style.display='block';
+ r.innerHTML=`<div id="recuPrint" style="border:4px solid #1a4dff;border-radius:8px;background:#fff;color:#111;overflow:hidden"><div style="text-align:center;padding:14px"><div style="color:#1a4dff;font-size:24px;font-weight:900">LES MEILLEURES DES ÉTOILES</div><div style="color:#1a4dff">Caisse du compte - Trésorière Général</div></div><div style="background:#2b5bff;color:#fff;text-align:center;font-size:28px;font-weight:900;padding:8px">Reçu de paiement</div><div style="padding:16px;line-height:2">Nom : <b>${nom}</b><br>Prénom : <b>${prenom}</b><br>Type : <b>${fiche}</b><br>F.F : ${isFF} &nbsp; F.E : ${isFE}<br>Date : <b>${date}</b><br>Moyen : Mvola ${isMvola} &nbsp; Huri ${isHuri} &nbsp; Holo ${isHolo}<br>T-shirt Taille : ${tailles}<br>Signature : ........................</div></div><button class="btn b1" onclick="printRecu()">⬇️ Télécharger CE reçu en PDF seulement</button>`;
+ r.scrollIntoView();
+}
+function printRecu(){let el=document.getElementById('print-statut');el.innerHTML=document.getElementById('recuPrint').innerHTML;window.print();}
+</script>
+</body>
+</html>
